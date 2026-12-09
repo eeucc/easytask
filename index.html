@@ -727,6 +727,8 @@ Complain: </pre>
   </div>
 
   <script>
+    const SHEET_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz7QPX91fbL0H_yRyqMFT8Lyr6ywxeHWU2AIocp2Xg0cHIyFUY5msIUGCvsrb6KZB8/exec';
+
     const htmlEl = document.documentElement;
     const themeToggleBtn = document.getElementById('themeToggleBtn');
 
@@ -785,6 +787,9 @@ Complain: </pre>
 
     const HISTORY_STORAGE_KEY = 'complaintFormPhoneHistoryV1';
     let resetTimer = null;
+    let lookupTimer = null;
+    let lookupRequestSeq = 0;
+    let lastSheetLookupDigits = '';
     let userManuallySelectedRow = false;
 
     function normalizePhone(rawPhone) {
@@ -832,7 +837,37 @@ Complain: </pre>
       return true;
     }
 
-    function lookupPhoneHistory(rawPhone) {
+    async function lookupSheetByPhone(digits, seq, force = false) {
+      if (!SHEET_WEB_APP_URL || SHEET_WEB_APP_URL.includes('YOUR_WEB_APP_URL')) return;
+      if (!digits || digits.length < 7) return;
+      if (!force && digits === lastSheetLookupDigits) return;
+
+      lastSheetLookupDigits = digits;
+
+      try {
+        const url = `${SHEET_WEB_APP_URL}?action=lookup&phone=${encodeURIComponent(digits)}`;
+        const res = await fetch(url, { method: 'GET' });
+        const data = await res.json();
+
+        // Ignore stale responses if the user pasted/typed a newer number
+        if (seq !== lookupRequestSeq) return;
+
+        if (data && data.ok && data.found && data.record) {
+          const entry = {
+            name: data.record.name || '',
+            address: data.record.address || '',
+            phone: data.record.phone || fields[2].input.value.trim(),
+            complain: data.record.complain || ''
+          };
+          saveLocalHistory(entry);
+          applyHistoryRecord(entry, 'Loaded from database');
+        }
+      } catch (err) {
+        console.error('Database lookup error:', err);
+      }
+    }
+
+    function lookupPhoneHistory(rawPhone, forceSheetLookup = false) {
       const trimmed = (rawPhone || '').trim();
       const phoneKey = normalizePhone(trimmed);
       if (!phoneKey) {
@@ -846,6 +881,26 @@ Complain: </pre>
       } else {
         phoneHistoryHint.classList.add('hidden');
       }
+
+      const digitsOnly = trimmed.replace(/\D+/g, '');
+      const seq = ++lookupRequestSeq;
+      lookupSheetByPhone(digitsOnly, seq, forceSheetLookup);
+    }
+
+    async function saveToGoogleSheet(entry) {
+      if (!SHEET_WEB_APP_URL || SHEET_WEB_APP_URL.includes('YOUR_WEB_APP_URL')) {
+        throw new Error('Database is not configured.');
+      }
+      const res = await fetch(SHEET_WEB_APP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(entry)
+      });
+      const data = await res.json();
+      if (!data || !data.ok) {
+        throw new Error((data && data.error) || 'Failed to save to database');
+      }
+      return data;
     }
 
     function escapeHtml(str) {
@@ -860,35 +915,35 @@ Complain: </pre>
       return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     }
 
-function renderSelectedAddressField() {
-  const rawAddress = (selectedRowAddressField.dataset.rawAddress || '').trim();
-  const query = tableSearchInput.value.trim();
+    function renderSelectedAddressField() {
+      const rawAddress = (selectedRowAddressField.dataset.rawAddress || '').trim();
+      const query = tableSearchInput.value.trim();
 
-  if (!rawAddress) {
-    selectedRowAddressField.innerHTML =
-      '<span class="text-slate-400 dark:text-slate-500 text-xs">Click a row or filter below to populate address</span>';
-    return;
-  }
+      if (!rawAddress) {
+        selectedRowAddressField.innerHTML =
+          '<span class="text-slate-400 dark:text-slate-500 text-xs">Click a row or filter below to populate address</span>';
+        return;
+      }
 
-  if (!query) {
-    selectedRowAddressField.textContent = rawAddress;
-    return;
-  }
+      if (!query) {
+        selectedRowAddressField.textContent = rawAddress;
+        return;
+      }
 
-  const regex = new RegExp(`(${escapeRegExp(query)})`, 'gi');
-  const parts = rawAddress.split(regex);
+      const regex = new RegExp(`(${escapeRegExp(query)})`, 'gi');
+      const parts = rawAddress.split(regex);
 
-  selectedRowAddressField.innerHTML = parts
-    .map((part) => {
-      if (!part) return '';
-      const isMatch = part.toLowerCase() === query.toLowerCase();
-      const safePart = escapeHtml(part);
-      return isMatch
-        ? `<mark class="bg-yellow-300 text-slate-950 font-inherit rounded-[2px] box-decoration-clone">${safePart}</mark>`
-        : safePart;
-    })
-    .join('');
-}
+      selectedRowAddressField.innerHTML = parts
+        .map((part) => {
+          if (!part) return '';
+          const isMatch = part.toLowerCase() === query.toLowerCase();
+          const safePart = escapeHtml(part);
+          return isMatch
+            ? `<mark class="bg-yellow-300 text-slate-950 font-inherit rounded-[2px] box-decoration-clone">${safePart}</mark>`
+            : safePart;
+        })
+        .join('');
+    }
 
     function getDirectoryRecords() {
       return Array.from(directoryTableBody.querySelectorAll('tr')).map((row, index) => {
@@ -1045,7 +1100,7 @@ function renderSelectedAddressField() {
       }
       return true;
     }
-    
+
     function showToast(message, isError = false) {
       toastText.textContent = message;
       toast.classList.remove('bg-emerald-600', 'bg-rose-600', 'translate-y-20', 'opacity-0');
@@ -1058,14 +1113,14 @@ function renderSelectedAddressField() {
       }, 3000);
     }
 
-    function showCopiedFeedback() {
+    function showCopiedFeedback(toastMessage = 'Copied to clipboard!', isError = false) {
       copyBtn.classList.remove('bg-indigo-600', 'hover:bg-indigo-500', 'active:bg-indigo-700');
       copyBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
       copyIcon.classList.add('hidden');
       checkIcon.classList.remove('hidden');
       copyBtnText.textContent = 'Copied!';
 
-      showToast('Copied to clipboard!', false);
+      showToast(toastMessage, isError);
 
       setTimeout(() => {
         copyBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500');
@@ -1076,20 +1131,9 @@ function renderSelectedAddressField() {
       }, 2000);
     }
 
-    async function copyToClipboard() {
-      if (!validateAllFields()) return;
-
-      saveLocalHistory({
-        name: fields[0].input.value.trim(),
-        address: fields[1].input.value.trim(),
-        phone: fields[2].input.value.trim(),
-        complain: fields[3].input.value.trim()
-      });
-
-      const textToCopy = getFormattedText();
+    async function writeClipboardText(textToCopy) {
       try {
         await navigator.clipboard.writeText(textToCopy);
-        showCopiedFeedback();
       } catch (err) {
         const tempArea = document.createElement('textarea');
         tempArea.value = textToCopy;
@@ -1099,7 +1143,31 @@ function renderSelectedAddressField() {
         tempArea.select();
         document.execCommand('copy');
         document.body.removeChild(tempArea);
-        showCopiedFeedback();
+      }
+    }
+
+    async function copyToClipboard() {
+      if (!validateAllFields()) return;
+
+      const entry = {
+        name: fields[0].input.value.trim(),
+        address: fields[1].input.value.trim(),
+        phone: fields[2].input.value.trim(),
+        complain: fields[3].input.value.trim()
+      };
+
+      saveLocalHistory(entry);
+      lastSheetLookupDigits = entry.phone.replace(/\D+/g, '');
+
+      const textToCopy = getFormattedText();
+      await writeClipboardText(textToCopy);
+
+      try {
+        await saveToGoogleSheet(entry);
+        showCopiedFeedback('Copied & saved to database!', false);
+      } catch (err) {
+        console.error('Database save error:', err);
+        showCopiedFeedback('Copied locally (Database save failed)', true);
       }
     }
 
@@ -1108,6 +1176,7 @@ function renderSelectedAddressField() {
         field.input.value = '';
         setFieldError(field, false);
       });
+      lastSheetLookupDigits = '';
       phoneHistoryHint.classList.add('hidden');
       rsgSearchInput.value = '';
       setIdButtonsState(null);
@@ -1167,10 +1236,17 @@ function renderSelectedAddressField() {
     tableSearchInput.addEventListener('input', filterTableRows);
 
     const phoneInputEl = fields[2].input;
-    phoneInputEl.addEventListener('paste', () => {
-      setTimeout(() => lookupPhoneHistory(phoneInputEl.value), 0);
+    phoneInputEl.addEventListener('paste', (e) => {
+      const pastedText =
+        (e.clipboardData && e.clipboardData.getData('text')) ||
+        (window.clipboardData && window.clipboardData.getData('text')) ||
+        '';
+      clearTimeout(lookupTimer);
+      setTimeout(() => {
+        lookupPhoneHistory(pastedText || phoneInputEl.value, true);
+      }, 0);
     });
-    phoneInputEl.addEventListener('change', () => lookupPhoneHistory(phoneInputEl.value));
+    phoneInputEl.addEventListener('change', () => lookupPhoneHistory(phoneInputEl.value, false));
 
     fields.forEach((field, idx) => {
       field.input.addEventListener('input', () => {
@@ -1178,7 +1254,10 @@ function renderSelectedAddressField() {
           setFieldError(field, false);
         }
         if (idx === 2) {
-          lookupPhoneHistory(field.input.value);
+          clearTimeout(lookupTimer);
+          lookupTimer = setTimeout(() => {
+            lookupPhoneHistory(field.input.value, false);
+          }, 300);
         }
         updatePreview();
       });
