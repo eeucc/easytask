@@ -793,25 +793,8 @@ Complain: </pre>
     let userManuallySelectedRow = false;
 
     function normalizePhone(rawPhone) {
-      let digits = String(rawPhone || '').replace(/\D+/g, '');
-      if (!digits) {
-        return String(rawPhone || '').trim().toLowerCase();
-      }
-
-      // Strip country code 251 when followed by a local/subscriber number
-      if (digits.startsWith('251') && digits.length > 9) {
-        digits = digits.slice(3);
-      }
-
-      // Strip leading trunk zeros (e.g. 09..., 07..., 011...)
-      digits = digits.replace(/^0+/, '');
-
-      // Standard 9-digit mobile numbers start with 9 (Ethio Telecom) or 7 (Safaricom)
-      if (digits.length >= 9 && (digits.startsWith('9') || digits.startsWith('7'))) {
-        return digits.slice(-9);
-      }
-
-      return digits;
+      const digits = (rawPhone || '').replace(/\D+/g, '');
+      return digits || (rawPhone || '').trim().toLowerCase();
     }
 
     function loadLocalPhoneHistory() {
@@ -856,7 +839,7 @@ Complain: </pre>
 
     async function lookupSheetByPhone(digits, seq, force = false) {
       if (!SHEET_WEB_APP_URL || SHEET_WEB_APP_URL.includes('YOUR_WEB_APP_URL')) return;
-      if (!digits || digits.length < 6) return;
+      if (!digits || digits.length < 7) return;
       if (!force && digits === lastSheetLookupDigits) return;
 
       lastSheetLookupDigits = digits;
@@ -901,7 +884,7 @@ Complain: </pre>
 
       const digitsOnly = trimmed.replace(/\D+/g, '');
       const seq = ++lookupRequestSeq;
-      lookupSheetByPhone(phoneKey, seq, forceSheetLookup);
+      lookupSheetByPhone(digitsOnly, seq, forceSheetLookup);
     }
 
     async function saveToGoogleSheet(entry) {
@@ -1174,7 +1157,7 @@ Complain: </pre>
       };
 
       saveLocalHistory(entry);
-      lastSheetLookupDigits = normalizePhone(entry.phone);
+      lastSheetLookupDigits = entry.phone.replace(/\D+/g, '');
 
       const textToCopy = getFormattedText();
       await writeClipboardText(textToCopy);
