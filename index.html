@@ -670,7 +670,7 @@ function renderSelectedAddressField() {
       }
       return true;
     }
-/*
+    
     function showToast(message, isError = false) {
       toastText.textContent = message;
       toast.classList.remove('bg-emerald-600', 'bg-rose-600', 'translate-y-20', 'opacity-0');
@@ -682,7 +682,6 @@ function renderSelectedAddressField() {
         toast.classList.add('translate-y-20', 'opacity-0');
       }, 3000);
     }
-      */
 
     function showCopiedFeedback() {
       copyBtn.classList.remove('bg-indigo-600', 'hover:bg-indigo-500', 'active:bg-indigo-700');
@@ -788,7 +787,6 @@ function renderSelectedAddressField() {
         rsgSearchInput.value = record.rsg;
         setIdButtonsState(record);
       }
-      showToast(`Selected address: ${record.address}`, false);
     });
 
     tableSearchInput.addEventListener('input', filterTableRows);
