@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Complaint Intake Form</title>
+  <title>Finder and Complaint Intake Form</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -21,152 +21,360 @@
     };
   </script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4 font-sans antialiased">
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex items-center justify-center p-4 lg:p-6 font-sans antialiased transition-colors duration-200">
 
-  <main class="w-full max-w-lg bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
-    <!-- Header -->
-    <div class="px-6 py-5 border-b border-slate-800 bg-slate-900/70 flex items-center justify-between">
-      <div>
-        <h1 class="text-lg font-semibold text-white tracking-tight">Temporary Easy Task Form</h1>
-        <p class="text-xs text-slate-400 mt-0.5">All fields (<span class="text-rose-400">*</span>) are mandatory before copying</p>
-      </div>
-      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-        Form Intake Tool
-      </span>
-    </div>
-
-    <!-- Form Body -->
-    <form id="complaintForm" class="p-6 space-y-4" novalidate>
-      <!-- Name -->
-      <div>
-        <label for="nameInput" class="block text-sm font-medium text-slate-300 mb-1.5">
-          Name: <span class="text-rose-400">*</span>
-        </label>
-        <input
-          type="text"
-          id="nameInput"
-          required
-          placeholder="Enter full name"
-          autocomplete="off"
-          class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-lg text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition"
-        />
-        <p id="nameError" class="hidden text-xs text-rose-400 mt-1">Name is mandatory.</p>
-      </div>
-
-      <!-- Address -->
-      <div>
-        <label for="addressInput" class="block text-sm font-medium text-slate-300 mb-1.5">
-          Address: <span class="text-rose-400">*</span>
-        </label>
-        <input
-          type="text"
-          id="addressInput"
-          required
-          placeholder="Enter street, sub-city, or location"
-          autocomplete="off"
-          class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-lg text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition"
-        />
-        <p id="addressError" class="hidden text-xs text-rose-400 mt-1">Address is mandatory.</p>
-      </div>
-
-      <!-- Phone -->
-      <div>
-        <label for="phoneInput" class="block text-sm font-medium text-slate-300 mb-1.5">
-          Phone: <span class="text-rose-400">*</span>
-        </label>
-        <input
-          type="tel"
-          id="phoneInput"
-          required
-          placeholder="Enter phone number"
-          autocomplete="off"
-          class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-lg text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition"
-        />
-        <p id="phoneError" class="hidden text-xs text-rose-400 mt-1">Phone is mandatory.</p>
-      </div>
-
-      <!-- Complain -->
-      <div>
-        <label for="complainInput" class="block text-sm font-medium text-slate-300 mb-1.5">
-          Complain: <span class="text-rose-400">*</span>
-        </label>
-        <select
-          id="complainInput"
-          rows="4"
-          required
-          class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-lg text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition resize-y"
-        >
-        <option value="Wire Cut">Wire Cut</option>
-        <option value="Pole Failed">Pole Failed</option>
-        <option value="Pole About to Fail">Pole About to Fail</option>
-        <option value="Tranformer is Burning">Tranformer is Burning</option>
-        <option value="Transformer About to Fail">Transformer About to Fail</option>
-        <option value="Transformer Failed">Transformer Failed</option>
-        <option value="No Supply Partially">No Supply Partially</option>
-        <option value="No supply Single House">No supply Single House</option>
-        <option value="No Supply Totally">No Supply Totally</option>
-        <option value="Power Flactuation">Power Flactuation</option>
-        <option value="Over Voltage">Over Voltage</option>
-        <option value="Voltage Drop">Voltage Drop</option>
-        <option value="Energy Meter Malfunctioin">Energy Meter Malfunctioin</option>
-        <option value="Bill Not Generated">Bill Not Generated</option>
-        <option value="Reading Not Taken">Reading Not Taken</option>
-      </select>
-        <p id="complainError" class="hidden text-xs text-rose-400 mt-1">Complain is mandatory.</p>
-      </div>
-
-      <!-- Live Clipboard Preview -->
-      <div class="pt-2">
-        <div class="flex items-center justify-between mb-1.5">
-          <span class="text-xs font-medium text-slate-400 uppercase tracking-wider">Clipboard Output Preview</span>
-          <span id="statusBadge" class="text-xs text-amber-400 font-medium">Incomplete</span>
+  <div class="w-full max-w-7xl grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+    <!-- Left Column: Intake Form -->
+    <main class="xl:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl dark:shadow-2xl overflow-hidden transition-colors duration-200">
+      <!-- Header -->
+      <div class="px-6 py-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/70 flex items-center justify-between gap-3">
+        <div>
+          <h1 class="text-lg font-semibold text-slate-900 dark:text-white tracking-tight">Finder Tool</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">All fields (<span class="text-rose-500 dark:text-rose-400">*</span>) are mandatory before copying</p>
         </div>
-        <pre
-          id="previewBox"
-          class="w-full p-3.5 bg-slate-950/90 border border-slate-800/80 rounded-lg text-xs text-slate-300 font-mono whitespace-pre-wrap break-words leading-relaxed select-none"
-        >Name: 
+
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+            Form Intake Tool
+          </span>
+
+          <!-- Theme Toggle Button -->
+          <button
+            type="button"
+            id="themeToggleBtn"
+            aria-label="Toggle light and dark mode"
+            title="Toggle light/dark theme"
+            class="inline-flex items-center justify-center p-2 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+          >
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Top RSG Quick Lookup & Copy Buttons -->
+      <div class="px-6 pt-5 pb-4 bg-slate-50/60 dark:bg-slate-950/40 border-b border-slate-200 dark:border-slate-800 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <label for="rsgSearchInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+            Search RSG
+          </label>
+          <span id="rsgMatchStatus" class="text-xs font-medium text-slate-500 dark:text-slate-400">
+            No RSG selected
+          </span>
+        </div>
+
+        <input
+          type="search"
+          id="rsgSearchInput"
+          list="rsgOptionsList"
+          placeholder="Search RSG Here..."
+          autocomplete="off"
+          class="w-full px-3.5 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-lg text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition"
+        />
+        <datalist id="rsgOptionsList"></datalist>
+
+        <!-- Three Dynamic ID Copy Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <button
+            type="button"
+            id="copyDispatcherIdBtn"
+            disabled
+            title="Click to copy Dispatcher ID"
+            class="flex flex-col items-start px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-500 dark:hover:border-indigo-500 hover:bg-indigo-500/5 dark:hover:bg-indigo-500/10 disabled:opacity-50 disabled:pointer-events-none transition cursor-pointer text-left"
+          >
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Dispatcher ID</span>
+            <span id="dispatcherIdValue" class="text-xs font-mono font-semibold text-slate-900 dark:text-indigo-300 mt-0.5 truncate w-full">—</span>
+          </button>
+
+          <button
+            type="button"
+            id="copyDummyBpBtn"
+            disabled
+            title="Click to copy Dummy BP"
+            class="flex flex-col items-start px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-500 dark:hover:border-indigo-500 hover:bg-indigo-500/5 dark:hover:bg-indigo-500/10 disabled:opacity-50 disabled:pointer-events-none transition cursor-pointer text-left"
+          >
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Dummy BP</span>
+            <span id="dummyBpValue" class="text-xs font-mono font-semibold text-slate-900 dark:text-indigo-300 mt-0.5 truncate w-full">—</span>
+          </button>
+
+          <button
+            type="button"
+            id="copyCsTlIdBtn"
+            disabled
+            title="Click to copy CS TL ID"
+            class="flex flex-col items-start px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-500 dark:hover:border-indigo-500 hover:bg-indigo-500/5 dark:hover:bg-indigo-500/10 disabled:opacity-50 disabled:pointer-events-none transition cursor-pointer text-left"
+          >
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">CS TL ID</span>
+            <span id="csTlIdValue" class="text-xs font-mono font-semibold text-slate-900 dark:text-indigo-300 mt-0.5 truncate w-full">—</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Form Body -->
+      <form id="complaintForm" class="p-6 space-y-4" novalidate>
+        <!-- Name -->
+        <div>
+          <label for="nameInput" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+            Name: <span class="text-rose-500 dark:text-rose-400">*</span>
+          </label>
+          <input
+            type="text"
+            id="nameInput"
+            required
+            placeholder="Enter full name"
+            autocomplete="off"
+            class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-lg text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition"
+          />
+          <p id="nameError" class="hidden text-xs text-rose-500 dark:text-rose-400 mt-1">Name is mandatory.</p>
+        </div>
+
+        <!-- Address -->
+        <div>
+          <label for="addressInput" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+            Address: <span class="text-rose-500 dark:text-rose-400">*</span>
+          </label>
+          <input
+            type="text"
+            id="addressInput"
+            required
+            placeholder="Enter street, sub-city, or location"
+            autocomplete="off"
+            class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-lg text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition"
+          />
+          <p id="addressError" class="hidden text-xs text-rose-500 dark:text-rose-400 mt-1">Address is mandatory.</p>
+        </div>
+
+        <!-- Phone -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="phoneInput" class="block text-sm font-medium text-slate-700 dark:text-slate-300">
+              Phone: <span class="text-rose-500 dark:text-rose-400">*</span>
+            </label>
+            <span id="phoneHistoryHint" class="text-[11px] font-medium text-indigo-600 dark:text-indigo-400 hidden">
+              Last history loaded
+            </span>
+          </div>
+          <input
+            type="tel"
+            id="phoneInput"
+            required
+            placeholder="Enter or paste phone number"
+            autocomplete="off"
+            class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-lg text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition"
+          />
+          <p id="phoneError" class="hidden text-xs text-rose-500 dark:text-rose-400 mt-1">Phone is mandatory.</p>
+        </div>
+
+        <!-- Complain (Editable Dropdown) -->
+        <div>
+          <label for="complainInput" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+            Complain: <span class="text-rose-500 dark:text-rose-400">*</span>
+          </label>
+          <input
+            type="text"
+            id="complainInput"
+            list="complainOptions"
+            required
+            placeholder="Select or type a complaint"
+            autocomplete="off"
+            class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-lg text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition"
+          />
+          <datalist id="complainOptions">
+            <option value="Wire Cut"></option>
+            <option value="Pole Failed"></option>
+            <option value="Pole About to Fail"></option>
+            <option value="Tranformer is Burning"></option>
+            <option value="Transformer About to Fail"></option>
+            <option value="Transformer Failed"></option>
+            <option value="No Supply Partially"></option>
+            <option value="No supply Single House"></option>
+            <option value="No Supply Totally"></option>
+            <option value="Power Flactuation"></option>
+            <option value="Over Voltage"></option>
+            <option value="Voltage Drop"></option>
+            <option value="Energy Meter Malfunctioin"></option>
+            <option value="Bill Not Generated"></option>
+            <option value="Reading Not Taken"></option>
+          </datalist>
+          <p id="complainError" class="hidden text-xs text-rose-500 dark:text-rose-400 mt-1">Complain is mandatory.</p>
+        </div>
+
+        <!-- Live Clipboard Preview -->
+        <div class="pt-2">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Clipboard Output Preview</span>
+            <span id="statusBadge" class="text-xs text-amber-600 dark:text-amber-400 font-medium">Incomplete</span>
+          </div>
+          <pre
+            id="previewBox"
+            class="w-full p-3.5 bg-slate-100/90 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-800/80 rounded-lg text-xs text-slate-700 dark:text-slate-300 font-mono whitespace-pre-wrap break-words leading-relaxed select-none"
+          >Name: 
 Address: 
 Phone: 
 Complain: </pre>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="pt-2 flex items-center gap-3">
+          <button
+            type="button"
+            id="copyBtn"
+            class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-sm font-medium rounded-lg shadow-lg shadow-indigo-600/20 transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+          >
+            <svg id="copyIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <svg id="checkIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span id="copyBtnText">Copy</span>
+          </button>
+
+          <button
+            type="button"
+            id="clearBtn"
+            class="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:bg-slate-300 dark:active:bg-slate-850 text-slate-700 dark:text-slate-300 text-sm font-medium rounded-lg border border-slate-300 dark:border-slate-700 transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-slate-400 dark:focus:ring-slate-600"
+          >
+            Clear
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <!-- Right Column: Reference Directory Table -->
+    <section class="xl:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl dark:shadow-2xl overflow-hidden transition-colors duration-200">
+      <div class="px-6 py-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/70 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-semibold text-slate-900 dark:text-white tracking-tight">CSC &amp; Dispatcher Directory</h2>
+          </div>
+
+          <div class="relative w-full sm:w-64">
+            <input
+              type="search"
+              id="tableSearchInput"
+              placeholder="Search Address Here..."
+              class="w-full pl-3.5 pr-3 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition"
+            />
+          </div>
+        </div>
+
+        <!-- Uneditable Address Field Above Table with Yellow Search Highlight -->
+        <div>
+          <label for="selectedRowAddressField" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+            Searched Address
+          </label>
+          <div
+            id="selectedRowAddressField"
+            role="textbox"
+            aria-readonly="true"
+            aria-label="Selected Row Address"
+            data-raw-address=""
+            class="w-full min-h-[120px] px-3.5 py-2 bg-slate-100 dark:bg-slate-950/90 border border-slate-300 dark:border-slate-800 rounded-lg text-sm text-slate-800 dark:text-slate-200 select-none cursor-default flex items-center"
+          >
+            <span class="text-slate-400 dark:text-slate-500 text-xs">Click a row or filter below to populate address</span>
+          </div>
+        </div>
       </div>
 
-      <!-- Action Buttons -->
-      <div class="pt-2 flex items-center gap-3">
-        <button
-          type="button"
-          id="copyBtn"
-          class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-sm font-medium rounded-lg shadow-lg shadow-indigo-600/20 transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
-        >
-          <svg id="copyIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
-          <svg id="checkIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <polyline points="20 6 9 17 4 12"></polyline>
-          </svg>
-          <span id="copyBtnText">Copy</span>
-        </button>
-
-        <button
-          type="button"
-          id="clearBtn"
-          class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 active:bg-slate-850 text-slate-300 text-sm font-medium rounded-lg border border-slate-700 transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-slate-600"
-        >
-          Clear
-        </button>
+      <div class="overflow-x-auto max-h-[680px] overflow-y-auto">
+        <table id="directoryTable" class="min-w-full text-left border-collapse">
+          <thead class="sticky top-0 z-10 bg-slate-100 dark:bg-slate-850 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+            <tr>
+              <th class="px-4 py-3 whitespace-nowrap">Address</th>
+              <th class="px-4 py-3 whitespace-nowrap">Region</th>
+              <th class="px-4 py-3 whitespace-nowrap">CSC</th>
+              <th class="px-4 py-3 whitespace-nowrap">RSG</th>
+              <th class="px-4 py-3 whitespace-nowrap">Dispatcher ID</th>
+              <th class="px-4 py-3 whitespace-nowrap">Dispatcher Name</th>
+              <th class="px-4 py-3 whitespace-nowrap">Dummy BP</th>
+              <th class="px-4 py-3 whitespace-nowrap">CS TL ID</th>
+              <th class="px-4 py-3 whitespace-nowrap">Office Location</th>
+              <th class="px-4 py-3 whitespace-nowrap">Office Phone Number</th>
+            </tr>
+          </thead>
+          <tbody id="directoryTableBody" class="divide-y divide-slate-200 dark:divide-slate-800/80 text-xs text-slate-700 dark:text-slate-300">
+            <tr class="hover:bg-indigo-500/5 dark:hover:bg-indigo-500/10 cursor-pointer transition">
+              <td class="px-4 py-3 whitespace-nowrap font-medium text-slate-900 dark:text-white w-44 max-w-[11rem] truncate">Balcha Hospital, Azmera shiro bestegira, Adere Sefer, Talian(Taliyan) Enchet bet, Lideta Fird bet bestegira, Helen Hintsa, Mekoninoch metatefia bestegira, Mechare Condominium, Kana dabo bet bestekegn, 31 kebele Meznagna bestekegn, Lideta Biskut Bet, Gola Michael, Haylom t/bet, Dese Hotel, Lideta Tsebel, Tinbaho monopol, Tiyit fabrica, Firehiwot condominium & t/bet, Tureta sefer, Federal police wanaw mesriya bet, Tegbared t/bet, Wabe Shebele Hotel, Hibret bank h/office, Zemen bank, Karta srawoch, Biherawi Bank, Emigration(immigration), EBC(ETV) Radio, Meksico(Mexico) Adebabay, Tikur Anbessa Hospital :: Lideta Abdella Hinta Jerba ; Lideta B/Kiristiyan fitlefit, Lideta Kefitegna Fird Bet, Awash Weyn tej Fabrica, Coca Cola FabricA, Abinet, Bilen(blen) Hotel, Mola Maru, Chid Tera, Bikil Tera, Mercato(merkato), Gaz tera, Mesob tera, Doro tera, Mierab Hotel begimash, Selam Baltina, Geja(Gejja) sefer, Lideta Condominium, Lideta K/ketema Wereda 08 ; Emigration(Immigration), Gola Mikael, Temama Hintsa, Kana Dabobet, Chid Tera, Tana gebeya, Eliana Moll, Cherchil(churchil) View Hotel, Teklehaymanot B/Kristiyan, Abune Petros ,Awutobis tera (autobis tera) , Geja Sefer kebele 30, 41, 42, Tikur Anbessa T/bet, Joniya tera, Arada, :: Sumale Tera Kelifa Hintsa Jerba::</td>
+              <td class="px-4 py-3 whitespace-nowrap">WAAR</td>
+              <td class="px-4 py-3 whitespace-nowrap">West-01</td>
+              <td class="px-4 py-3 whitespace-nowrap font-mono font-semibold text-indigo-600 dark:text-indigo-400">AC01, AC02, AC06</td>
+              <td class="px-4 py-3 whitespace-nowrap font-mono">EY00473074</td>
+              <td class="px-4 py-3 whitespace-nowrap">IBRAHIM YASSIN</td>
+              <td class="px-4 py-3 whitespace-nowrap font-mono">2005807360</td>
+              <td class="px-4 py-3 whitespace-nowrap font-mono">NA00238551</td>
+              <td class="px-4 py-3 whitespace-nowrap">Lideta Condominium belay teklu ategeb</td>
+              <td class="px-4 py-3 whitespace-nowrap font-mono">0118547830</td>
+            </tr>
+            <tr class="hover:bg-indigo-500/5 dark:hover:bg-indigo-500/10 cursor-pointer transition">
+              <td class="px-4 py-3 whitespace-nowrap font-medium text-slate-900 dark:text-white w-44 max-w-[11rem] truncate">Zenebework Total, Augusta, Tabot Maderia, TorHayloch Adebabay, Lafto Mol , Karl Adebabay, Canada Embassy, Batu Condominium, HaEzo Hintsa, Gurage sefer, 5 kutir mazoria, 2 kutir mazoria ;; Zenebework Adebabay, Girar Condominium, Siki Mariyam, Alem Bank, Alpha T/Bet, Silte Sefer, Kidanemihiret Bekefil, Ayertena Sami Restorant Akababi</td>
+              <td class="px-4 py-3 whitespace-nowrap">WAAR</td>
+              <td class="px-4 py-3 whitespace-nowrap">West-02</td>
+              <td class="px-4 py-3 whitespace-nowrap font-mono font-semibold text-indigo-600 dark:text-indigo-400">AC03, AC04, AC09</td>
+              <td class="px-4 py-3 whitespace-nowrap font-mono">MT00477667</td>
+              <td class="px-4 py-3 whitespace-nowrap">MEDHANIT TEMARE</td>
+              <td class="px-4 py-3 whitespace-nowrap font-mono">2005807368</td>
+              <td class="px-4 py-3 whitespace-nowrap font-mono">EA00188921</td>
+              <td class="px-4 py-3 whitespace-nowrap">Ayer Tena mobil shewa supermarket</td>
+              <td class="px-4 py-3 whitespace-nowrap font-mono">0113691059</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-    </form>
-  </main>
+
+      <div class="px-6 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/50 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+        <span id="rowCountLabel">Showing 2 rows</span>
+      </div>
+    </section>
+  </div>
 
   <!-- Toast Notification -->
   <div
     id="toast"
-    class="fixed bottom-5 right-5 flex items-center gap-2.5 px-4 py-3 bg-emerald-600 text-white text-sm font-medium rounded-xl shadow-xl transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none"
+    class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 bg-emerald-600 text-white text-sm font-medium rounded-xl shadow-xl transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none"
   >
     <span id="toastText">Copied to clipboard!</span>
   </div>
 
   <script>
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      htmlEl.classList.toggle('dark', isDark);
+      try {
+        localStorage.setItem('complaintFormTheme', theme);
+      } catch (e) {}
+    }
+
+    (function initTheme() {
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem('complaintFormTheme');
+      } catch (e) {}
+      applyTheme(savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark');
+    })();
+
+    themeToggleBtn.addEventListener('click', () => {
+      applyTheme(htmlEl.classList.contains('dark') ? 'light' : 'dark');
+    });
+
     const fields = [
       { input: document.getElementById('nameInput'), error: document.getElementById('nameError'), label: 'Name' },
       { input: document.getElementById('addressInput'), error: document.getElementById('addressError'), label: 'Address' },
@@ -174,6 +382,7 @@ Complain: </pre>
       { input: document.getElementById('complainInput'), error: document.getElementById('complainError'), label: 'Complain' }
     ];
 
+    const phoneHistoryHint = document.getElementById('phoneHistoryHint');
     const previewBox = document.getElementById('previewBox');
     const statusBadge = document.getElementById('statusBadge');
     const copyBtn = document.getElementById('copyBtn');
@@ -184,7 +393,220 @@ Complain: </pre>
     const toast = document.getElementById('toast');
     const toastText = document.getElementById('toastText');
 
+    const tableSearchInput = document.getElementById('tableSearchInput');
+    const selectedRowAddressField = document.getElementById('selectedRowAddressField');
+    const directoryTableBody = document.getElementById('directoryTableBody');
+    const rowCountLabel = document.getElementById('rowCountLabel');
+
+    const rsgSearchInput = document.getElementById('rsgSearchInput');
+    const rsgOptionsList = document.getElementById('rsgOptionsList');
+    const rsgMatchStatus = document.getElementById('rsgMatchStatus');
+    const copyDispatcherIdBtn = document.getElementById('copyDispatcherIdBtn');
+    const copyDummyBpBtn = document.getElementById('copyDummyBpBtn');
+    const copyCsTlIdBtn = document.getElementById('copyCsTlIdBtn');
+    const dispatcherIdValue = document.getElementById('dispatcherIdValue');
+    const dummyBpValue = document.getElementById('dummyBpValue');
+    const csTlIdValue = document.getElementById('csTlIdValue');
+
+    const HISTORY_STORAGE_KEY = 'complaintFormPhoneHistoryV1';
     let resetTimer = null;
+    let userManuallySelectedRow = false;
+
+    function normalizePhone(rawPhone) {
+      const digits = (rawPhone || '').replace(/\D+/g, '');
+      return digits || (rawPhone || '').trim().toLowerCase();
+    }
+
+    function loadLocalPhoneHistory() {
+      try {
+        const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveLocalHistory(entry) {
+      const phoneKey = normalizePhone(entry.phone);
+      if (!phoneKey) return;
+      const history = loadLocalPhoneHistory();
+      history[phoneKey] = entry;
+      try {
+        localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(history));
+      } catch (e) {}
+    }
+
+    function applyHistoryRecord(record, sourceLabel) {
+      if (!record) return false;
+      if (record.name) {
+        fields[0].input.value = record.name;
+        setFieldError(fields[0], false);
+      }
+      if (record.address) {
+        fields[1].input.value = record.address;
+        setFieldError(fields[1], false);
+      }
+      if (record.complain) {
+        fields[3].input.value = record.complain;
+        setFieldError(fields[3], false);
+      }
+      phoneHistoryHint.textContent = sourceLabel || 'Last history loaded';
+      phoneHistoryHint.classList.remove('hidden');
+      updatePreview();
+      return true;
+    }
+
+    function lookupPhoneHistory(rawPhone) {
+      const trimmed = (rawPhone || '').trim();
+      const phoneKey = normalizePhone(trimmed);
+      if (!phoneKey) {
+        phoneHistoryHint.classList.add('hidden');
+        return;
+      }
+
+      const localHistory = loadLocalPhoneHistory();
+      if (localHistory[phoneKey]) {
+        applyHistoryRecord(localHistory[phoneKey], 'Last local history loaded');
+      } else {
+        phoneHistoryHint.classList.add('hidden');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeRegExp(str) {
+      return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+function renderSelectedAddressField() {
+  const rawAddress = (selectedRowAddressField.dataset.rawAddress || '').trim();
+  const query = tableSearchInput.value.trim();
+
+  if (!rawAddress) {
+    selectedRowAddressField.innerHTML =
+      '<span class="text-slate-400 dark:text-slate-500 text-xs">Click a row or filter below to populate address</span>';
+    return;
+  }
+
+  if (!query) {
+    selectedRowAddressField.textContent = rawAddress;
+    return;
+  }
+
+  const regex = new RegExp(`(${escapeRegExp(query)})`, 'gi');
+  const parts = rawAddress.split(regex);
+
+  selectedRowAddressField.innerHTML = parts
+    .map((part) => {
+      if (!part) return '';
+      const isMatch = part.toLowerCase() === query.toLowerCase();
+      const safePart = escapeHtml(part);
+      return isMatch
+        ? `<mark class="bg-yellow-300 text-slate-950 font-inherit rounded-[2px] box-decoration-clone">${safePart}</mark>`
+        : safePart;
+    })
+    .join('');
+}
+
+    function getDirectoryRecords() {
+      return Array.from(directoryTableBody.querySelectorAll('tr')).map((row, index) => {
+        const cells = Array.from(row.querySelectorAll('td')).map(td => td.textContent.trim());
+        return {
+          index,
+          row,
+          address: cells[0] || '',
+          region: cells[1] || '',
+          csc: cells[2] || '',
+          rsg: cells[3] || '',
+          dispatcherId: cells[4] || '',
+          dispatcherName: cells[5] || '',
+          dummyBp: cells[6] || '',
+          csTlId: cells[7] || '',
+          officeLocation: cells[8] || '',
+          officePhone: cells[9] || ''
+        };
+      });
+    }
+
+    function populateRsgDatalist() {
+      const records = getDirectoryRecords();
+      const uniqueRsgs = [...new Set(records.map(r => r.rsg).filter(Boolean))];
+      rsgOptionsList.innerHTML = uniqueRsgs
+        .map(rsg => `<option value="${rsg.replace(/"/g, '&quot;')}"></option>`)
+        .join('');
+    }
+
+    function setIdButtonsState(record) {
+      const records = getDirectoryRecords();
+      records.forEach(r => r.row.classList.remove('bg-indigo-500/10', 'dark:bg-indigo-500/20'));
+
+      if (record) {
+        dispatcherIdValue.textContent = record.dispatcherId || 'N/A';
+        dummyBpValue.textContent = record.dummyBp || 'N/A';
+        csTlIdValue.textContent = record.csTlId || 'N/A';
+
+        copyDispatcherIdBtn.disabled = !record.dispatcherId;
+        copyDummyBpBtn.disabled = !record.dummyBp;
+        copyCsTlIdBtn.disabled = !record.csTlId;
+
+        rsgMatchStatus.textContent = `Matched: ${record.rsg}`;
+        rsgMatchStatus.className = 'text-xs font-medium text-emerald-600 dark:text-emerald-400';
+        record.row.classList.add('bg-indigo-500/10', 'dark:bg-indigo-500/20');
+      } else {
+        dispatcherIdValue.textContent = '—';
+        dummyBpValue.textContent = '—';
+        csTlIdValue.textContent = '—';
+
+        copyDispatcherIdBtn.disabled = true;
+        copyDummyBpBtn.disabled = true;
+        copyCsTlIdBtn.disabled = true;
+
+        const query = rsgSearchInput.value.trim();
+        rsgMatchStatus.textContent = query ? 'No matching RSG' : 'No RSG selected';
+        rsgMatchStatus.className = 'text-xs font-medium text-slate-500 dark:text-slate-400';
+      }
+    }
+
+    function syncRsgFromSearch() {
+      const query = rsgSearchInput.value.trim().toLowerCase();
+      if (!query) {
+        setIdButtonsState(null);
+        return;
+      }
+      const records = getDirectoryRecords();
+      const exactMatch = records.find(r => r.rsg.toLowerCase() === query);
+      const partialMatch = exactMatch || records.find(r => r.rsg.toLowerCase().includes(query));
+      setIdButtonsState(partialMatch || null);
+    }
+
+    async function copyRawValue(value, label) {
+      if (!value || value === '—' || value === 'N/A') return;
+      try {
+        await navigator.clipboard.writeText(value);
+      } catch (err) {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = value;
+        tempArea.style.position = 'fixed';
+        tempArea.style.opacity = '0';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempArea);
+      }
+      showToast(`Copied ${label}: ${value}`, false);
+    }
+
+    copyDispatcherIdBtn.addEventListener('click', () => copyRawValue(dispatcherIdValue.textContent.trim(), 'Dispatcher ID'));
+    copyDummyBpBtn.addEventListener('click', () => copyRawValue(dummyBpValue.textContent.trim(), 'Dummy BP'));
+    copyCsTlIdBtn.addEventListener('click', () => copyRawValue(csTlIdValue.textContent.trim(), 'CS TL ID'));
+    rsgSearchInput.addEventListener('input', syncRsgFromSearch);
 
     function areAllFieldsFilled() {
       return fields.every(f => f.input.value.trim().length > 0);
@@ -203,13 +625,12 @@ Complain: </pre>
       previewBox.textContent = getFormattedText();
       if (areAllFieldsFilled()) {
         statusBadge.textContent = 'Ready to Copy';
-        statusBadge.className = 'text-xs text-emerald-400 font-medium';
+        statusBadge.className = 'text-xs text-emerald-600 dark:text-emerald-400 font-medium';
         previewBox.classList.remove('select-none');
         previewBox.classList.add('select-all');
-        
       } else {
         statusBadge.textContent = 'Incomplete';
-        statusBadge.className = 'text-xs text-amber-400 font-medium';
+        statusBadge.className = 'text-xs text-amber-600 dark:text-amber-400 font-medium';
         previewBox.classList.remove('select-all');
         previewBox.classList.add('select-none');
       }
@@ -217,12 +638,12 @@ Complain: </pre>
 
     function setFieldError(field, hasError) {
       if (hasError) {
-        field.input.classList.remove('border-slate-800', 'focus:border-indigo-500', 'focus:ring-indigo-500/20');
+        field.input.classList.remove('border-slate-300', 'dark:border-slate-800', 'focus:border-indigo-500', 'focus:ring-indigo-500/20');
         field.input.classList.add('border-rose-500', 'focus:border-rose-500', 'focus:ring-rose-500/20');
         field.error.classList.remove('hidden');
       } else {
         field.input.classList.remove('border-rose-500', 'focus:border-rose-500', 'focus:ring-rose-500/20');
-        field.input.classList.add('border-slate-800', 'focus:border-indigo-500', 'focus:ring-indigo-500/20');
+        field.input.classList.add('border-slate-300', 'dark:border-slate-800', 'focus:border-indigo-500', 'focus:ring-indigo-500/20');
         field.error.classList.add('hidden');
       }
     }
@@ -247,10 +668,9 @@ Complain: </pre>
         showToast(`Missing required fields: ${missingLabels.join(', ')}`, true);
         return false;
       }
-
       return true;
     }
-
+/*
     function showToast(message, isError = false) {
       toastText.textContent = message;
       toast.classList.remove('bg-emerald-600', 'bg-rose-600', 'translate-y-20', 'opacity-0');
@@ -260,8 +680,9 @@ Complain: </pre>
       resetTimer = setTimeout(() => {
         toast.classList.remove('translate-y-0', 'opacity-100');
         toast.classList.add('translate-y-20', 'opacity-0');
-      }, 2500);
+      }, 3000);
     }
+      */
 
     function showCopiedFeedback() {
       copyBtn.classList.remove('bg-indigo-600', 'hover:bg-indigo-500', 'active:bg-indigo-700');
@@ -282,8 +703,14 @@ Complain: </pre>
     }
 
     async function copyToClipboard() {
-      // Strictly block copying if any field is empty
       if (!validateAllFields()) return;
+
+      saveLocalHistory({
+        name: fields[0].input.value.trim(),
+        address: fields[1].input.value.trim(),
+        phone: fields[2].input.value.trim(),
+        complain: fields[3].input.value.trim()
+      });
 
       const textToCopy = getFormattedText();
       try {
@@ -307,30 +734,94 @@ Complain: </pre>
         field.input.value = '';
         setFieldError(field, false);
       });
+      phoneHistoryHint.classList.add('hidden');
+      rsgSearchInput.value = '';
+      setIdButtonsState(null);
       updatePreview();
       fields[0].input.focus();
     }
 
-    fields.forEach(field => {
+    function filterTableRows() {
+      const rawQuery = tableSearchInput.value.trim();
+      const query = rawQuery.toLowerCase();
+      const records = getDirectoryRecords();
+      let visibleCount = 0;
+      const matchingRecords = [];
+
+      records.forEach(({ row, address, region, csc, rsg, dispatcherId, dispatcherName, dummyBp, csTlId, officeLocation, officePhone }) => {
+        const matches = !query || row.textContent.toLowerCase().includes(query);
+        row.classList.toggle('hidden', !matches);
+        if (matches) {
+          visibleCount++;
+          matchingRecords.push({ row, address, region, csc, rsg, dispatcherId, dispatcherName, dummyBp, csTlId, officeLocation, officePhone });
+        }
+      });
+
+      rowCountLabel.textContent = `Showing ${visibleCount} of ${records.length} rows`;
+
+      const currentAddress = selectedRowAddressField.dataset.rawAddress || '';
+      const currentStillVisible = matchingRecords.some(r => r.address === currentAddress);
+
+      if (rawQuery) {
+        if (!userManuallySelectedRow || !currentStillVisible) {
+          const firstMatch = matchingRecords[0];
+          selectedRowAddressField.dataset.rawAddress = firstMatch ? firstMatch.address : '';
+        }
+      } else if (!userManuallySelectedRow) {
+        selectedRowAddressField.dataset.rawAddress = '';
+      }
+
+      renderSelectedAddressField();
+    }
+
+    directoryTableBody.addEventListener('click', (e) => {
+      const row = e.target.closest('tr');
+      if (!row || row.classList.contains('hidden')) return;
+      const record = getDirectoryRecords().find(r => r.row === row);
+      if (!record) return;
+
+      userManuallySelectedRow = true;
+      selectedRowAddressField.dataset.rawAddress = record.address;
+      renderSelectedAddressField();
+
+      if (record.rsg) {
+        rsgSearchInput.value = record.rsg;
+        setIdButtonsState(record);
+      }
+      showToast(`Selected address: ${record.address}`, false);
+    });
+
+    tableSearchInput.addEventListener('input', filterTableRows);
+
+    const phoneInputEl = fields[2].input;
+    phoneInputEl.addEventListener('paste', () => {
+      setTimeout(() => lookupPhoneHistory(phoneInputEl.value), 0);
+    });
+    phoneInputEl.addEventListener('change', () => lookupPhoneHistory(phoneInputEl.value));
+
+    fields.forEach((field, idx) => {
       field.input.addEventListener('input', () => {
         if (field.input.value.trim() !== '') {
           setFieldError(field, false);
+        }
+        if (idx === 2) {
+          lookupPhoneHistory(field.input.value);
         }
         updatePreview();
       });
     });
 
-    // Also block manual copying from the preview box if any field is missing
     previewBox.addEventListener('copy', (e) => {
-      if (!validateAllFields()) {
-        e.preventDefault();
-      }
+      if (!validateAllFields()) e.preventDefault();
     });
 
     copyBtn.addEventListener('click', copyToClipboard);
     clearBtn.addEventListener('click', clearForm);
 
+    populateRsgDatalist();
     updatePreview();
+    filterTableRows();
+    renderSelectedAddressField();
   </script>
 </body>
 </html>
